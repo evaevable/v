@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 瞄准训练器 - Aim Trainer</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- 开始菜单 -->
+        <div id="startMenu">
+            <h1>🎯 瞄准训练器</h1>
+            <p class="subtitle">提升你的鼠标瞄准和反应速度</p>
+            
+            <div class="mode-selection">
+                <h3>选择训练模式</h3>
+                <div class="difficulty-buttons">
+                    <button class="btn btn-easy" onclick="startGame('EASY')">
+                        <span class="btn-title">简单</span>
+                        <span class="btn-desc">大目标 · 慢速</span>
+                    </button>
+                    <button class="btn btn-medium" onclick="startGame('MEDIUM')">
+                        <span class="btn-title">中等</span>
+                        <span class="btn-desc">中目标 · 中速</span>
+                    </button>
+                    <button class="btn btn-hard" onclick="startGame('HARD')">
+                        <span class="btn-title">困难</span>
+                        <span class="btn-desc">小目标 · 快速</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p>⏱️ 游戏时长: <strong>60秒</strong></p>
+                <p>🎯 点击红色目标得分</p>
+                <p>⚡ 反应越快分数越高</p>
+            </div>
+        </div>
+
+        <!-- 倒计时 -->
+        <div id="countdown"></div>
+
+        <!-- HUD - 游戏界面信息 -->
+        <div id="hud">
+            <div class="hud-left">
+                <span class="hud-item">
+                    <span class="hud-label">分数</span>
+                    <span class="hud-value" id="scoreDisplay">0</span>
+                </span>
+                <span class="hud-item">
+                    <span class="hud-label">命中率</span>
+                    <span class="hud-value" id="accuracyDisplay">0%</span>
+                </span>
+                <span class="hud-item">
+                    <span class="hud-label">连击</span>
+                    <span class="hud-value" id="comboDisplay">0</span>
+                </span>
+            </div>
+            <div class="hud-right">
+                <span class="hud-item time-item">
+                    <span class="hud-label">⏱️</span>
+                    <span class="hud-value" id="timeDisplay">60</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 结算界面 -->
+        <div id="resultScreen">
+            <h2>🎉 训练完成！</h2>
+            
+            <div class="result-grade" id="gradeDisplay">
+                <div class="grade-letter">S</div>
+                <div class="grade-text">完美！</div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-row highlight">
+                    <span class="stat-label">💯 总分数</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🎯 命中率</span>
+                    <span class="stat-value" id="finalAccuracy">0%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">📊 总目标数</span>
+                    <span class="stat-value" id="finalTargets">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">✅ 命中数</span>
+                    <span class="stat-value" id="finalHits">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">❌ 未命中</span>
+                    <span class="stat-value" id="finalMisses">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">⚡ 平均反应</span>
+                    <span class="stat-value" id="finalReaction">0ms</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🔥 最高连击</span>
+                    <span class="stat-value" id="finalCombo">0</span>
+                </div>
+            </div>
+
+            <div class="result-buttons">
+                <button class="btn btn-primary" onclick="resetGame()">
+                    🔄 再来一局
+                </button>
+                <button class="btn btn-secondary" onclick="backToMenu()">
+                    🏠 返回主菜单
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音效提示 -->
+    <div id="audioToggle" onclick="toggleAudio()">🔊</div>
+
+    <script src="assets/js/target-3d.js"></script>
+    <script src="assets/js/audio-manager.js"></script>
+    <script src="assets/js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+# ===== 操作系统相关 =====
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+
+# ===== 编辑器和IDE =====
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs (WebStorm, IntelliJ, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.*.sw?
+
+# Emacs
+\#*\#
+.\#*
+
+
+# ===== 项目相关 =====
+
+# 日志文件
+*.log
+logs/
+aim_trainer.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 临时文件
+*.tmp
+*.temp
+tmp/
+temp/
+
+# 备份文件
+*.bak
+*.backup
+backup/
+
+# 缓存目录
+.cache/
+cache/
+
+
+# ===== Node.js (如果将来使用) =====
+
+# 依赖
+node_modules/
+npm-debug.log
+yarn.lock
+package-lock.json
+
+# 构建输出
+dist/
+build/
+out/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+
+# ===== Python (如果将来使用) =====
+
+# 字节码
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv
+
+
+# ===== 部署相关 =====
+
+# 进程ID
+*.pid
+
+# 压缩包（保留源码）
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+
+# ===== 其他 =====
+
+# 测试覆盖率
+coverage/
+.nyc_output/
+
+# 文档生成（如果将来使用文档生成工具）
+/docs/generated/
+
+# 敏感信息（永远不要提交）
+*.key
+*.pem
+*.cert
+secrets/
+credentials/
